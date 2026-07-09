@@ -26,50 +26,146 @@ public class Main {
 
 		boolean running = true;
 		while (running) {
-			System.out.println("1. Create Category");
-			System.out.println("2. Create Product");
-			System.out.println("3. User Section");
-			System.out.println("4. Create Order");
-			System.out.println("5. View Orders for a User ID");
-			System.out.println("6. View All Products (In Pagination)");
-			System.out.println("7. Exit");
+			System.out.println("\n----------- Main Section -----------");
+			System.out.println("1. Category Section : ");
+			System.out.println("2. Product Section : ");
+			System.out.println("3. User Section : ");
+			System.out.println("4. Order Section : ");
+			System.out.println("5. Exit..");
 
 			String choice = sc.nextLine().trim();
 
 			switch (choice) {
-			case "1" -> createCategory(sc);
 
-			case "2" -> createProduct(sc);
+			case "1" -> {
+				boolean inCategoryMenu = true;
+
+				while (inCategoryMenu) {
+					System.out.println("1. Create Category");
+					System.out.println("2. View All Categories");
+					System.out.println("3. Delete Category");
+					System.out.println("4. Update Category");
+					System.out.println("5. Previous Menu");
+
+					int op = sc.nextInt();
+					sc.nextLine();
+
+					switch (op) {
+					case 1 -> createCategory(sc);
+
+//					case 2 -> viewAllCategories();
+
+//				    case 3 -> deleteCategories(sc);
+
+//				    case 4 -> updateCategories(sc);
+
+					case 5 -> inCategoryMenu = false;
+
+					default -> System.out.println("Invalid option.");
+					}
+				}
+			}
+
+			case "2" -> {
+				boolean inProductMenu = true;
+
+				while (inProductMenu) {
+					System.out.println("1. Create Product");
+					System.out.println("2. View All Products");
+					System.out.println("3. Delete Product");
+					System.out.println("4. Update Product");
+					System.out.println("5. Previous Menu");
+
+					int op = sc.nextInt();
+					sc.nextLine();
+
+					switch (op) {
+					case 1 -> createProduct(sc);
+
+					case 2 -> viewProductsPaginated(sc);
+
+//				    case 3 -> deleteProduct(sc);
+
+//				    case 4 -> updateProduct(sc);
+
+					case 5 -> inProductMenu = false;
+
+					default -> System.out.println("Invalid option.");
+					}
+				}
+			}
 
 			case "3" -> {
-				System.out.println("1. Create User");
-				System.out.println("2. View All Users");
+				boolean inUserMenu = true;
 
-				int op = sc.nextInt();
-				sc.nextLine();
+				while (inUserMenu) {
+					System.out.println("1. Create User");
+					System.out.println("2. View All Users");
+					System.out.println("3. Delete User");
+					System.out.println("4. Update User");
+					System.out.println("5. Previous Menu");
 
-				switch (op) {
-				case 1 -> createUser(sc);
-				case 2 -> viewAllUsers();
-				default -> System.out.println("Invalid option.");
+					int op = sc.nextInt();
+					sc.nextLine();
+
+					switch (op) {
+					case 1 -> createUser(sc);
+
+					case 2 -> viewAllUsers();
+
+//				    case 3 -> deleteUser(sc);
+
+//				    case 4 -> updateUser(sc);
+
+					case 5 -> inUserMenu = false;
+
+					default -> System.out.println("Invalid option.");
+					}
 				}
 			}
 
-			case "4" -> createOrder(sc);
+			case "4" -> {
+
+				boolean inOrderMenu = true;
+
+				while (inOrderMenu) {
+					System.out.println("1. Create Order");
+					System.out.println("2. View All Orders");
+					System.out.println("3. View Orders By User(Customer) Id");
+					System.out.println("4. Delete Orders");
+					System.out.println("5. Previous Menu");
+
+					int op = sc.nextInt();
+					sc.nextLine();
+
+					switch (op) {
+					case 1 -> createOrder(sc);
+
+//					case 2 -> viewAllOrders();
+
+					case 3 -> {
+						System.out.print("Enter Customer ID to view orders: ");
+						try {
+							Long customerId = Long.parseLong(sc.nextLine().trim());
+							printCustomerOrders(orderDao, customerId);
+						} catch (NumberFormatException e) {
+							System.out.println("Invalid customer ID.");
+						}
+					}
+
+//				    case 3 -> deleteOrder(sc);
+
+//				    case 4 -> updateOrder(sc);
+
+					case 5 -> inOrderMenu = false;
+
+					default -> System.out.println("Invalid option.");
+					}
+				}
+
+			}
 
 			case "5" -> {
-				System.out.print("Enter Customer ID to view orders: ");
-				try {
-					Long customerId = Long.parseLong(sc.nextLine().trim());
-					printCustomerOrders(orderDao, customerId);
-				} catch (NumberFormatException e) {
-					System.out.println("Invalid customer ID.");
-				}
-			}
-
-			case "6" -> viewProductsPaginated(sc);
-
-			case "7" -> {
 				running = false;
 				System.out.println("Exit...");
 			}
