@@ -80,6 +80,7 @@ public class ProductDao {
 			Query<Product> query = s.createQuery("FROM Product p ORDER BY p.id", Product.class);
 			query.setFirstResult((pageNumber - 1) * pageSize);
 			query.setMaxResults(pageSize);
+			
 			return query.getResultList();
 		}
 	}

@@ -42,7 +42,6 @@ public class Order {
 	@Column(nullable = false)
 	private Date orderDate;
 
-	// OneToMany with OrderItem (Cascade ALL, orphanRemoval true)
 	@OneToMany(mappedBy = "order", cascade = CascadeType.ALL, orphanRemoval = true)
 	private List<OrderItem> orderItems = new ArrayList<>();
 

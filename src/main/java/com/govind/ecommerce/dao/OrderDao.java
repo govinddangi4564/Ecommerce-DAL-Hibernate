@@ -23,15 +23,13 @@ public class OrderDao {
 	 */
 	public List<Order> getOrdersForCustomerOptimized(Long customerId) {
 		try (Session s = HibernateUtil.getSessionFactory().openSession()) {
-			
-			String jpql = "SELECT o FROM Order o " + "JOIN FETCH o.orderItems oi " + "JOIN FETCH oi.product "
-					+ "WHERE o.customer.id = :customerId";
+
+			String jpql = "SELECT o FROM Order o " + "JOIN FETCH o.customer c " + "JOIN FETCH o.orderItems oi "
+					+ "JOIN FETCH oi.product " + "WHERE o.customer.id = :customerId";
 
 			Query<Order> query = s.createQuery(jpql, Order.class);
 			query.setParameter("customerId", customerId);
 
-			// By using JOIN FETCH, Hibernate fetches Order, OrderItems, and Product in a
-			// single query
 			return query.getResultList();
 		}
 	}
@@ -65,7 +63,7 @@ public class OrderDao {
 			tx = s.beginTransaction();
 			s.persist(order);
 			tx.commit();
-			
+
 		} catch (Exception e) {
 			if (tx != null) {
 				tx.rollback();
@@ -78,12 +76,12 @@ public class OrderDao {
 		Transaction tx = null;
 		try (Session s = HibernateUtil.getSessionFactory().openSession()) {
 			tx = s.beginTransaction();
-			
+
 			User customer = s.get(User.class, customerId);
-			
+
 			if (customer == null) {
 				System.out.println("Customer not found.");
-				
+
 				return null;
 			}
 

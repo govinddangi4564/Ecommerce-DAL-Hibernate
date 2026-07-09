@@ -21,10 +21,4 @@ public class CustomerProfileDao {
 			e.printStackTrace();
 		}
 	}
-
-	public CustomerProfile getCustomerProfile(Long id) {
-		try (Session s = HibernateUtil.getSessionFactory().openSession()) {
-			return s.get(CustomerProfile.class, id);
-		}
-	}
 }

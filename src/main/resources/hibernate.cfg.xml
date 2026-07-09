@@ -15,8 +15,8 @@
 		<property name="hibernate.dialect">org.hibernate.dialect.MySQLDialect</property>
 
 		<property name="hibernate.show_sql">true</property>
-		<property name="hibernate.format_sql">true</property>
-		<property name="hibernate.highlight_sql">true</property>
+		<!-- <property name="hibernate.format_sql">true</property>
+		<property name="hibernate.highlight_sql">true</property> -->
 
 		<property name="hibernate.hbm2ddl.auto">update</property>
 
@@ -32,13 +32,12 @@
 		<property name="hibernate.order_updates">true</property>
 
 		<!-- Entity Mappings -->
-		<!-- We will add entity mapping classes here later, e.g. <mapping class="com.ecommerce.entity.User"/> -->
-		<mapping class="com.ecommerce.entity.User" />
-		<mapping class="com.ecommerce.entity.CustomerProfile" />
-		<mapping class="com.ecommerce.entity.Category" />
-		<mapping class="com.ecommerce.entity.Product" />
-		<mapping class="com.ecommerce.entity.Cart" />
-		<mapping class="com.ecommerce.entity.Order" />
-		<mapping class="com.ecommerce.entity.OrderItem" />
+		<mapping class="com.govind.ecommerce.entity.User" />
+		<mapping class="com.govind.ecommerce.entity.CustomerProfile" />
+		<mapping class="com.govind.ecommerce.entity.Category" />
+		<mapping class="com.govind.ecommerce.entity.Product" />
+		<mapping class="com.govind.ecommerce.entity.Cart" />
+		<mapping class="com.govind.ecommerce.entity.Order" />
+		<mapping class="com.govind.ecommerce.entity.OrderItem" />
 	</session-factory>
 </hibernate-configuration>

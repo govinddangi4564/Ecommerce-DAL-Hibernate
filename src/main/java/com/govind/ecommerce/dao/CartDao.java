@@ -22,9 +22,4 @@ public class CartDao {
 		}
 	}
 
-	public Cart getCart(Long id) {
-		try (Session s = HibernateUtil.getSessionFactory().openSession()) {
-			return s.get(Cart.class, id);
-		}
-	}
 }

@@ -20,59 +20,65 @@ import com.govind.ecommerce.util.HibernateUtil;
 public class Main {
 
 	public static void main(String[] args) {
-		System.out.println("Starting Multi-Vendor E-Commerce Platform...");
 
 		OrderDao orderDao = new OrderDao();
-		Scanner scanner = new Scanner(System.in);
+		Scanner sc = new Scanner(System.in);
 
 		boolean running = true;
 		while (running) {
-			System.out.println("\n=== E-Commerce Menu ===");
 			System.out.println("1. Create Category");
 			System.out.println("2. Create Product");
-			System.out.println("3. Create User");
+			System.out.println("3. User Section");
 			System.out.println("4. Create Order");
 			System.out.println("5. View Orders for a User ID");
-			System.out.println("6. View All Products (Paginated)");
+			System.out.println("6. View All Products (In Pagination)");
 			System.out.println("7. Exit");
-			System.out.print("Choose an option: ");
 
-			String choice = scanner.nextLine();
+			String choice = sc.nextLine().trim();
 
 			switch (choice) {
-			case "1":
-				createCategory(scanner);
-				break;
-			case "2":
-				createProduct(scanner);
-				break;
-			case "3":
-				createUser(scanner);
-				break;
-			case "4":
-				createOrder(scanner);
-				break;
-			case "5":
+			case "1" -> createCategory(sc);
+
+			case "2" -> createProduct(sc);
+
+			case "3" -> {
+				System.out.println("1. Create User");
+				System.out.println("2. View All Users");
+
+				int op = sc.nextInt();
+				sc.nextLine();
+
+				switch (op) {
+				case 1 -> createUser(sc);
+				case 2 -> viewAllUsers();
+				default -> System.out.println("Invalid option.");
+				}
+			}
+
+			case "4" -> createOrder(sc);
+
+			case "5" -> {
 				System.out.print("Enter Customer ID to view orders: ");
 				try {
-					Long customerId = Long.parseLong(scanner.nextLine());
+					Long customerId = Long.parseLong(sc.nextLine().trim());
 					printCustomerOrders(orderDao, customerId);
 				} catch (NumberFormatException e) {
-					System.out.println("Invalid ID format.");
+					System.out.println("Invalid customer ID.");
 				}
-				break;
-			case "6":
-				viewProductsPaginated(scanner);
-				break;
-			case "7":
+			}
+
+			case "6" -> viewProductsPaginated(sc);
+
+			case "7" -> {
 				running = false;
-				break;
-			default:
-				System.out.println("Invalid option. Try again.");
+				System.out.println("Exit...");
+			}
+
+			default -> System.out.println("Invalid option. Please try again.");
 			}
 		}
 
-		scanner.close();
+		sc.close();
 		HibernateUtil.shutdown();
 		System.out.println("Application finished.");
 	}
@@ -86,6 +92,7 @@ public class Main {
 
 		CategoryDao categoryDao = new CategoryDao();
 		boolean success = categoryDao.saveCategory(category);
+
 		if (success) {
 			System.out.println("Category created successfully with ID: " + category.getId());
 		} else {
@@ -97,12 +104,16 @@ public class Main {
 		try {
 			System.out.print("Enter Product Name: ");
 			String name = scanner.nextLine();
+
 			System.out.print("Enter Description: ");
 			String description = scanner.nextLine();
+
 			System.out.print("Enter Price: ");
 			BigDecimal price = new BigDecimal(scanner.nextLine());
+
 			System.out.print("Enter Stock Quantity: ");
 			int stock = Integer.parseInt(scanner.nextLine());
+
 			System.out.print("Enter Category ID: ");
 			Long categoryId = Long.parseLong(scanner.nextLine());
 
@@ -114,6 +125,7 @@ public class Main {
 
 			ProductDao productDao = new ProductDao();
 			boolean success = productDao.saveProductToCategory(product, categoryId);
+
 			if (success) {
 				System.out.println("Product created successfully with ID: " + product.getId());
 			} else {
@@ -128,14 +140,19 @@ public class Main {
 	private static void createUser(Scanner scanner) {
 		System.out.print("Enter Username: ");
 		String username = scanner.nextLine();
+
 		System.out.print("Enter Password: ");
 		String password = scanner.nextLine();
+
 		System.out.print("Enter Email: ");
 		String email = scanner.nextLine();
+
 		System.out.print("Enter Name: ");
 		String name = scanner.nextLine();
+
 		System.out.print("Enter Address: ");
 		String address = scanner.nextLine();
+
 		System.out.print("Enter Phone Number: ");
 		String phone = scanner.nextLine();
 
@@ -161,6 +178,21 @@ public class Main {
 		}
 	}
 
+	private static void viewAllUsers() {
+		UserDao userDao = new UserDao();
+		List<User> users = userDao.getAllUser();
+
+		if (users.isEmpty()) {
+			System.out.println("No Users Available.");
+		} else {
+			for (User us : users) {
+				System.out.println("ID: " + us.getId() + " | Name: " + us.getCustomerProfile().getName() + " | Phone: "
+						+ us.getCustomerProfile().getPhoneNumber() + " | Email: " + us.getEmail() + " | Address: "
+						+ us.getCustomerProfile().getAddress());
+			}
+		}
+	}
+
 	private static void createOrder(Scanner scanner) {
 		System.out.print("Enter Customer ID: ");
 		Long customerId;
@@ -179,8 +211,11 @@ public class Main {
 				Long productId = Long.parseLong(scanner.nextLine());
 				System.out.print("Enter Quantity: ");
 				int quantity = Integer.parseInt(scanner.nextLine());
+
 				productQuantities.put(productId, quantity);
+
 				System.out.println("Product queued for order.");
+
 			} catch (NumberFormatException e) {
 				System.out.println("Invalid number format.");
 			}
@@ -203,7 +238,7 @@ public class Main {
 	}
 
 	private static void printCustomerOrders(OrderDao orderDao, Long customerId) {
-		System.out.println("\n--- Fetching Orders for Customer ID: " + customerId + " ---");
+		System.out.println("\n--- Fetching Orders for Customer ID: " + customerId + " ---\n");
 		List<OrderSummaryDTO> summaries = orderDao.getCustomerOrderSummaries(customerId);
 
 		if (summaries.isEmpty()) {
@@ -228,6 +263,7 @@ public class Main {
 		try {
 			System.out.print("Enter Page Number (e.g. 1): ");
 			int pageNumber = Integer.parseInt(scanner.nextLine());
+
 			System.out.print("Enter Page Size (e.g. 5): ");
 			int pageSize = Integer.parseInt(scanner.nextLine());
 
@@ -243,7 +279,7 @@ public class Main {
 				System.out.println("No products found on page " + pageNumber);
 			} else {
 				for (Product p : products) {
-					System.out.println("ID: " + p.getId() + " | Name: " + p.getName() + " | Price: $" + p.getPrice()
+					System.out.println("ID: " + p.getId() + " | Name: " + p.getName() + " | Price: " + p.getPrice()
 							+ " | Stock: " + p.getStockQuantity());
 				}
 			}

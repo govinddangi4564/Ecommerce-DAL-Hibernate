@@ -25,10 +25,4 @@ public class CategoryDao {
 			return false;
 		}
 	}
-
-	public Category getCategory(Long id) {
-		try (Session s = HibernateUtil.getSessionFactory().openSession()) {
-			return s.get(Category.class, id);
-		}
-	}
 }
